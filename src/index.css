@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --scrollbar-thumb: #1d4ed8;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  @apply bg-void text-ink font-body antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(29, 78, 216, 0.18);
+  color: #101828;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1d4ed8;
+  border-radius: 999px;
+}
+
+/* Visible keyboard focus for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Clean card utility — solid surface, hairline border, soft elevation.
+   Replaces the previous translucent neon "glassmorphism" treatment. */
+.glass {
+  background: #ffffff;
+  border: 1px solid rgba(16, 24, 40, 0.08);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.05);
+}
+
+.gradient-text {
+  color: #101828;
+}
+
+.mono-label {
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: rgba(16, 24, 40, 0.08);
+}
+
+/* Form fields / icon tiles / tech chips — solid, theme-aware fills
+   (replaces ad-hoc bg-white/5 + border-white/10 which only worked on
+   a dark background). */
+.field,
+.icon-tile,
+.chip {
+  background: rgba(16, 24, 40, 0.035);
+  border: 1px solid rgba(16, 24, 40, 0.08);
+}
+
+body.dark .field,
+body.dark .icon-tile,
+body.dark .chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Dark mode ---------- */
+body.dark {
+  @apply bg-paper text-white;
+  color-scheme: dark;
+}
+
+body.dark ::selection {
+  background: rgba(59, 106, 232, 0.35);
+  color: #fff;
+}
+
+body.dark .glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.dark .gradient-text {
+  color: #ffffff;
+}
+
+body.dark .section-divider {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+body.dark .bg-void {
+  background-color: #0b1120 !important;
+}
+body.dark .bg-void-soft {
+  background-color: #131b2e !important;
+}
+body.dark .bg-grid-lines {
+  opacity: 0.4;
+}
+body.dark .text-ink {
+  color: #f1f5f9 !important;
+}
+body.dark .text-ink-muted {
+  color: #97a3ba !important;
+}
+body.dark .text-ink-faint {
+  color: #6b7690 !important;
+}
+body.dark .border-white\/10,
+body.dark .border-white\/5 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+body.dark .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
